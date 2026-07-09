@@ -6,6 +6,7 @@ import { MouseGlow } from "@/components/motion/mouse-glow";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { communityContent } from "@/data/community";
 import { siteConfig, socialLinks } from "@/data/site";
+import { withBasePath } from "@/lib/base-path";
 import "./globals.css";
 
 const personJsonLd = {
@@ -61,6 +62,10 @@ export const metadata: Metadata = {
   keywords: [...siteConfig.keywords],
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
+  icons: {
+    icon: withBasePath("/icon"),
+    apple: withBasePath("/apple-icon")
+  },
   openGraph: {
     type: "website",
     url: siteConfig.url,

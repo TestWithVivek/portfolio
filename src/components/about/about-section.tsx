@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeader } from "@/components/sections/section-header";
 import { aboutContent } from "@/data/about";
+import { withBasePath } from "@/lib/base-path";
 
 export function AboutSection() {
   const hasPortrait = existsSync(join(process.cwd(), "public", aboutContent.portrait.image));
@@ -16,7 +17,7 @@ export function AboutSection() {
             <div className="aspect-[4/5] overflow-hidden rounded-[1.5rem] border border-[rgba(34,211,238,.12)] bg-[radial-gradient(circle_at_50%_18%,rgba(251,191,36,0.1),transparent_24rem),linear-gradient(145deg,rgba(34,211,238,0.06),#F6F1E7)]">
               {hasPortrait ? (
                 <Image
-                  src={aboutContent.portrait.image}
+                  src={withBasePath(aboutContent.portrait.image)}
                   alt={aboutContent.portrait.label}
                   width={640}
                   height={800}

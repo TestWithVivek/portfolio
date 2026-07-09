@@ -2,6 +2,7 @@ import { Award, Download, Eye, ExternalLink } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeader } from "@/components/sections/section-header";
 import { certificationsContent } from "@/data/certifications";
+import { withBasePath } from "@/lib/base-path";
 import type { CertificationItem } from "@/types/site";
 
 export function CertificationsSection() {
@@ -25,12 +26,14 @@ type CertificationCardProps = {
 };
 
 function CertificationCard({ item, index }: CertificationCardProps) {
+  const fileHref = withBasePath(item.file);
+
   return (
     <Reveal delay={index * 0.05}>
       <article className="premium-card group h-full overflow-hidden rounded-[2rem]">
         <div className="relative h-56 overflow-hidden border-b border-[rgba(34,211,238,.14)] bg-[#F6F1E7]">
           <iframe
-            src={`${item.file}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
+            src={`${fileHref}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
             title={`${item.title} certificate preview`}
             aria-hidden="true"
             tabIndex={-1}
@@ -41,7 +44,7 @@ function CertificationCard({ item, index }: CertificationCardProps) {
             className="absolute inset-0 bg-gradient-to-t from-[rgba(17,17,17,.12)] to-transparent"
           />
           <a
-            href={item.file}
+            href={fileHref}
             target="_blank"
             rel="noreferrer"
             aria-label={`Open full certificate: ${item.title}`}
@@ -74,7 +77,7 @@ function CertificationCard({ item, index }: CertificationCardProps) {
 
           <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[rgba(34,211,238,.1)] pt-5">
             <a
-              href={item.file}
+              href={fileHref}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(34,211,238,.16)] bg-[rgba(34,211,238,.08)] px-4 py-2 text-sm font-medium text-[#0F172A] transition hover:border-[rgba(103,232,249,.4)] hover:bg-[rgba(103,232,249,.12)] hover:text-amber focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
@@ -83,7 +86,7 @@ function CertificationCard({ item, index }: CertificationCardProps) {
               View
             </a>
             <a
-              href={item.file}
+              href={fileHref}
               download
               className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(34,211,238,.14)] bg-[#F6F1E7] px-4 py-2 text-sm font-medium text-[#0F172A]/78 transition hover:border-[rgba(103,232,249,.32)] hover:text-amber focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >

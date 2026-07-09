@@ -1,12 +1,14 @@
 import { Code2, Mail, Network } from "lucide-react";
 import type { HeroContent, NavItem, SocialLink } from "@/types/site";
 
+const isGithubPages = process.env.NEXT_PUBLIC_GITHUB_PAGES === "true";
+
 export const siteConfig = {
   name: "Vivek Vardhan",
   title: "Vivek Vardhan | QA Engineer & Test Automation Specialist",
   description:
     "Personal portfolio for Vivek Vardhan, a QA Engineer with 3.7+ years of experience in manual and automation testing, specializing in Playwright, Selenium, API testing, and CI/CD-driven release quality.",
-  url: "https://vivek.example.com",
+  url: isGithubPages ? "https://testwithvivek.github.io/portfolio" : "https://testwithvivek.pages.dev",
   email: "qa.vivekvardhan@gmail.com",
   phone: "+91 9975902910",
   location: "Kolhapur, Maharashtra",

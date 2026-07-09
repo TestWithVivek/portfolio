@@ -4,6 +4,7 @@ import Link from "next/link";
 import { GitHubIcon, LinkedInIcon, TopmateIcon, UdemyIcon, YouTubeIcon } from "@/components/ui/brand-icons";
 import { communityContent } from "@/data/community";
 import { navItems, siteConfig, socialLinks } from "@/data/site";
+import { withBasePath } from "@/lib/base-path";
 
 const brandIconMap = {
   LinkedIn: LinkedInIcon,
@@ -51,7 +52,7 @@ export function Footer() {
               QA Engineer building dependable automation for web, mobile, and AI-powered products.
             </p>
             <a
-              href="/resume/Vivek-Vardhan-Resume.pdf"
+              href={withBasePath("/resume/Vivek-Vardhan-Resume.pdf")}
               target="_blank"
               rel="noreferrer"
               className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-[rgba(34,211,238,.16)] bg-[rgba(34,211,238,.08)] px-4 py-2 text-sm font-medium text-[#0F172A] transition hover:border-[rgba(103,232,249,.4)] hover:text-amber focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
