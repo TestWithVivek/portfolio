@@ -75,7 +75,7 @@ export const projectsContent: ProjectsContent = {
       name: "VoterIQ",
       tagline: "Citizen Engagement & Polling Platform",
       platform: "Mobile App + Web Panel",
-      url: "https://link.voteriq.in",
+      url: "https://play.google.com/store/apps/details?id=com.voteriq.app&hl=en_IN",
       overview:
         "VoterIQ is a citizen engagement and polling platform spanning Android, iOS, and an admin web panel, where reliability and accessibility directly affect civic participation.",
       problem:
