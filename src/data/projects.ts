@@ -1,12 +1,13 @@
 import type { ProjectsContent } from "@/types/site";
+import { siteConfig } from "@/data/site";
 
 export const projectsContent: ProjectsContent = {
   id: "projects",
   intro: {
     eyebrow: "Case Studies",
-    title: "Featured QA case studies.",
+    title: "Selected QA case studies.",
     description:
-      "Production platforms tested end to end at RaftLabs Pvt. Ltd. — from AI content tools to civic tech and SaaS payments."
+      "Selected work across AI content, enterprise workflows, civic engagement, planning software, and live music discovery."
   },
   items: [
     {
@@ -14,7 +15,7 @@ export const projectsContent: ProjectsContent = {
       tagline: "AI-Powered Content Generation Platform",
       platform: "Chrome Extension & Web App",
       url: "https://www.draftly.so",
-      role: "QA Automation Engineer",
+      role: siteConfig.role,
       overview:
         "Draftly is an AI content generation platform shipping via a Chrome Extension and web app. Vivek owned test strategy and automation for its core content-generation and editing workflows.",
       problem:
@@ -35,12 +36,11 @@ export const projectsContent: ProjectsContent = {
       ],
       businessImpact:
         "Faster, safer releases let the product team ship new AI features on a tighter cadence without a corresponding rise in production defects.",
-      metrics: ["95% Test Coverage", "50% Regression Reduction", "98% Closure Rate"],
+      metrics: ["95% Test Coverage", "50%+ Less Manual Regression Effort", "98% Closure Rate"],
       timeline: ["Problem", "Testing Strategy", "Framework", "Execution", "Results"],
       tech: ["Playwright", "JavaScript", "JIRA", "GitHub"],
       lessonsLearned:
-        "Automating the highest-traffic workflows first delivered outsized regression-effort savings — full-surface automation wasn't necessary to hit a 50%+ effort reduction.",
-      featured: true
+        "Automating the highest-traffic workflows first delivered outsized regression-effort savings — full-surface automation wasn't necessary to hit a 50%+ effort reduction."
     },
     {
       name: "PSi",
@@ -66,7 +66,7 @@ export const projectsContent: ProjectsContent = {
       results: ["Reduced manual testing time by 40%", "Covered 4 major browsers across Windows & macOS"],
       businessImpact:
         "Consistent behavior across Chrome, Firefox, Safari, and Edge protected enterprise users' trust in day-to-day workflow reliability, regardless of their browser choice.",
-      metrics: ["40% Faster Manual Testing", "4 Browsers Covered"],
+      metrics: ["40% Less Manual Testing Time", "4 Browsers Covered"],
       tech: ["Selenium WebDriver", "Java", "LambdaTest"],
       lessonsLearned:
         "Testing AI-powered discussion features showed the value of pairing deterministic functional checks with exploratory validation — automation alone couldn't catch every AI-output edge case."
@@ -122,6 +122,15 @@ export const projectsContent: ProjectsContent = {
       tech: ["Playwright", "PCI DSS"],
       lessonsLearned:
         "Building a reusable Playwright framework around the platform's real-time dashboards paid off immediately — the same suite covered new critical workflows without a rebuild."
+    },
+    {
+      name: "CeolX",
+      tagline: "Live Music & Event Discovery",
+      platform: "iOS & Android App",
+      url: "https://ceolx.com/",
+      overview:
+        "I worked on CeolX, a mobile platform that helps people find live music, artists, venues, and festivals. Artists and event organisers use it to publish listings and reach local audiences.",
+      highlights: ["Live event discovery", "Artist profiles", "Venue and festival listings"]
     }
   ]
 };

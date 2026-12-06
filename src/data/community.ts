@@ -4,38 +4,34 @@ import type { CommunityContent } from "@/types/site";
 export const communityContent: CommunityContent = {
   id: "community",
   intro: {
-    eyebrow: "Community & Personal Brand",
-    title: "Beyond the test cases.",
-    description:
-      "Vivek shares QA craft in public — through content, mentorship, and teaching — building a community around better testing."
+    eyebrow: "Community",
+    title: "Teaching, mentoring, and sharing QA.",
+    description: "I share testing walkthroughs and automation tips, teach manual QA, and mentor junior testers."
   },
   items: [
     {
       platform: "LinkedIn",
       icon: LinkedInIcon,
-      tagline: "QA Thought Leader & Content Creator",
-      stat: "13K+ followers",
+      tagline: "QA articles and automation walkthroughs",
+      stat: "16K followers",
       bullets: [
-        "Actively sharing QA insights and automation deep-dives",
-        "Consistent engagement building industry credibility",
-        "Professional networking with the global QA community"
+        "QA insights and automation deep dives",
+        "Discussion and networking with the global QA community"
       ],
       cta: "View LinkedIn profile",
-      url: "https://linkedin.com/in/vivek-vardhan-27j/",
-      brandColor: "#0A66C2"
+      url: "https://linkedin.com/in/vivek-vardhan-27j/"
     },
     {
       platform: "YouTube",
       icon: YouTubeIcon,
-      tagline: "Educational QA Video Channel",
+      tagline: "TestWithVivek · Test Tech Junction",
       bullets: [
-        "Manual & automation testing walkthroughs",
+        "Manual and automation testing walkthroughs",
         "Playwright and Selenium tutorials",
         "Real-world QA use cases and career guidance"
       ],
       cta: "Watch on YouTube",
-      url: "https://www.youtube.com/@TestTechJunction",
-      brandColor: "#FF0000"
+      url: "https://www.youtube.com/@TestTechJunction"
     },
     {
       platform: "Topmate",
@@ -44,11 +40,10 @@ export const communityContent: CommunityContent = {
       bullets: [
         "Mentorship for junior QAs and students",
         "Resume review and interview preparation",
-        "QA tools and resources shared for free"
+        "Free QA tools and resources"
       ],
       cta: "Book on Topmate",
-      url: "https://topmate.io/testwith_vivek/",
-      brandColor: "#FF6B4A"
+      url: "https://topmate.io/testwith_vivek/"
     },
     {
       platform: "Udemy",
@@ -56,12 +51,10 @@ export const communityContent: CommunityContent = {
       tagline: "Manual Software Testing from Scratch with Real Project",
       bullets: [
         "Instructor-led course on manual QA fundamentals",
-        "Built around a real-world testing project",
-        "Practical, project-based learning path"
+        "Hands-on practice with a real-world testing project"
       ],
       cta: "View course on Udemy",
-      url: "https://www.udemy.com/course/manual-software-testing-from-scratch-with-real-project/?referralCode=166A1F093959185BC6F4",
-      brandColor: "#A435F0"
+      url: "https://www.udemy.com/course/manual-software-testing-from-scratch-with-real-project/?referralCode=166A1F093959185BC6F4"
     }
   ]
 };

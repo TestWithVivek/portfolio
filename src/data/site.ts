@@ -1,74 +1,71 @@
-import { Code2, Mail, Network } from "lucide-react";
-import type { HeroContent, NavItem, SocialLink } from "@/types/site";
+import { Mail } from "lucide-react";
+import { GitHubIcon, LinkedInIcon } from "@/components/ui/brand-icons";
 
 const isGithubPages = process.env.NEXT_PUBLIC_GITHUB_PAGES === "true";
 
+export const resumePath = "/resume/Vivek-Vardhan-Resume.pdf";
+
+export const qaStats = {
+  experience: "3 Years 11 Months+",
+  platforms: "9+",
+  aiEffort: "30–40%"
+} as const;
+
+const city = "Ichalkaranji";
+const role = "Quality Assurance Engineer";
+
 export const siteConfig = {
   name: "Vivek Vardhan",
-  title: "Vivek Vardhan | QA Engineer & Test Automation Specialist",
-  description:
-    "Personal portfolio for Vivek Vardhan, a QA Engineer with 3.7+ years of experience in manual and automation testing, specializing in Playwright, Selenium, API testing, and CI/CD-driven release quality.",
-  url: isGithubPages ? "https://testwithvivek.github.io/portfolio" : "https://testwithvivek.pages.dev",
+  role,
+  title: `Vivek Vardhan | ${role}`,
+  description: `Quality Assurance Engineer with ${qaStats.experience.toLowerCase()} of experience testing ${qaStats.platforms} production platforms. Specializing in Playwright, Selenium, API testing, CI/CD, and AI-assisted automation.`,
+  url: isGithubPages ? "https://testwithvivek.github.io/portfolio/" : "https://testwithvivek.pages.dev",
   email: "qa.vivekvardhan@gmail.com",
   phone: "+91 9975902910",
-  location: "Kolhapur, Maharashtra",
+  city,
+  location: city + ", Maharashtra, India",
   keywords: [
-    "Vivek Vardhan",
-    "QA Engineer",
-    "Software Testing",
-    "Test Automation",
-    "Playwright",
-    "Selenium",
-    "Quality Assurance",
-    "Manual Testing",
-    "API Testing",
-    "CI/CD Testing"
+    "Vivek Vardhan", role, "Software Testing", "Test Automation",
+    "Playwright", "Selenium", "Quality Assurance", "Manual Testing", "API Testing",
+    "CI/CD Testing", "AI-assisted testing"
   ]
 } as const;
 
-export const navPrimary: NavItem[] = [
-  { label: "Home", href: "#top" },
+export const navPrimary = [
+  { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
   { label: "Case Studies", href: "#projects" },
-  { label: "Community", href: "#community" }
+  { label: "AI Testing", href: "#ai-testing" },
+  { label: "Skills", href: "#skills" }
 ];
 
-export const navMore: NavItem[] = [
-  { label: "Skills", href: "#skills" },
+export const navMore = [
   { label: "Certifications", href: "#certifications" },
-  { label: "Expertise", href: "#qa-expertise" },
-  { label: "Contact", href: "#contact" },
-  { label: "Resume", href: "/resume/Vivek-Vardhan-Resume.pdf" }
+  { label: "Community", href: "#community" },
+  { label: "QA Expertise", href: "#qa-expertise" }
 ];
 
-export const navItems: NavItem[] = [
-  ...navPrimary.slice(0, 1),
-  { label: "About", href: "#about" },
-  ...navPrimary.slice(1),
-  ...navMore
+export const navItems = [
+  { label: "Home", href: "#top" },
+  ...navPrimary,
+  ...navMore,
+  { label: "Contact", href: "#contact" }
 ];
 
-export const socialLinks: SocialLink[] = [
-  { label: "LinkedIn", href: "https://linkedin.com/in/vivek-vardhan-27j/", icon: Network },
-  { label: "GitHub", href: "https://github.com/TestWithVivek/", icon: Code2 },
-  { label: "Email", href: `mailto:${siteConfig.email}`, icon: Mail }
+export const socialLinks = [
+  { label: "LinkedIn", href: "https://linkedin.com/in/vivek-vardhan-27j/", value: "vivek-vardhan-27j", icon: LinkedInIcon },
+  { label: "GitHub", href: "https://github.com/TestWithVivek/", value: "TestWithVivek", icon: GitHubIcon },
+  { label: "Email", href: `mailto:${siteConfig.email}`, value: siteConfig.email, icon: Mail }
 ];
 
-export const heroContent: HeroContent = {
-  eyebrow: "Software Testing · QA Strategy · Automation",
-  headline: "I help teams ship calm, reliable software.",
-  badges: ["QA Automation Engineer", "Playwright", "Selenium", "API Testing", "Mentor", "Content Creator"],
-  subheadline:
-    "QA Engineer crafting automation frameworks that turn complex products into confident releases.",
-  summary:
-    "Vivek blends manual and automation testing across web, mobile, and AI-powered products, cutting regression cycles by 60% with Playwright and Selenium frameworks wired into CI/CD, while partnering with cross-functional Agile teams to ship dependable releases.",
-  actions: [
-    { label: "View Resume", href: "/resume/Vivek-Vardhan-Resume.pdf", variant: "primary" },
-    { label: "Let's Connect", href: "#contact", variant: "secondary" }
-  ],
+export const heroContent = {
+  headline: "Building Quality Into",
+  headlineAccent: "Every Release.",
+  description: "Quality Assurance Engineer specializing in Playwright, Selenium, API testing, and AI-assisted test automation. I build scalable automation that helps teams ship reliable software faster.",
+  badges: [role, "Playwright", "Selenium", "API Testing", "AI-Assisted Testing", "Quality Engineering"],
   metrics: [
-    { value: 3, suffix: ".7+", label: "Years in QA" },
-    { value: 60, suffix: "%", label: "Regression cycle reduction" },
-    { value: 4, suffix: "+", label: "Production platforms tested" }
+    { value: qaStats.experience, label: "QA Experience" },
+    { value: qaStats.platforms, label: "Production Platforms Tested" },
+    { value: qaStats.aiEffort, label: "Less Regression & Automation Effort", detail: "Through AI-assisted workflows" }
   ]
 };

@@ -11,16 +11,16 @@ export default function manifest(): MetadataRoute.Manifest {
     description: siteConfig.description,
     start_url: `${basePath}/`,
     display: "standalone",
-    background_color: "#FDFBF6",
-    theme_color: "#FDFBF6",
+    background_color: "#f8f7f3",
+    theme_color: "#f8f7f3",
     icons: [
       {
-        src: `${basePath}/icon`,
+        src: `${basePath}/icon.png`,
         sizes: "64x64",
         type: "image/png"
       },
       {
-        src: `${basePath}/apple-icon`,
+        src: `${basePath}/apple-icon.png`,
         sizes: "180x180",
         type: "image/png"
       }

@@ -1,9 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import { Footer } from "@/components/layout/footer";
 import { Navigation } from "@/components/layout/navigation";
-import { MouseGlow } from "@/components/motion/mouse-glow";
-import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { communityContent } from "@/data/community";
 import { siteConfig, socialLinks } from "@/data/site";
 import { withBasePath } from "@/lib/base-path";
@@ -13,19 +11,21 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: siteConfig.name,
-  jobTitle: "QA Engineer",
+  jobTitle: siteConfig.role,
   url: siteConfig.url,
-  email: `mailto:${siteConfig.email}`,
+  email: siteConfig.email,
   telephone: siteConfig.phone,
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Kolhapur",
+    addressLocality: siteConfig.city,
     addressRegion: "Maharashtra",
     addressCountry: "IN"
   },
   sameAs: [
     ...socialLinks.filter((link) => !link.href.startsWith("mailto:")).map((link) => link.href),
-    ...communityContent.items.filter((item) => item.url).map((item) => item.url)
+    ...communityContent.items
+      .filter(({ platform }) => platform === "YouTube" || platform === "Topmate")
+      .map(({ url }) => url)
   ],
   knowsAbout: [
     "Software Testing",
@@ -35,22 +35,26 @@ const personJsonLd = {
     "API Testing",
     "Manual Testing",
     "CI/CD",
+    "AI-assisted testing",
     "Java",
     "JavaScript"
   ]
 };
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
+const manrope = localFont({
+  src: "./fonts/manrope-latin.woff2",
+  weight: "200 800",
+  variable: "--font-manrope",
   display: "swap"
 });
 
-const manrope = Manrope({
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap"
-});
+const socialImage = {
+  url: new URL(withBasePath("/opengraph-image.png"), siteConfig.url),
+  width: 1200,
+  height: 630,
+  type: "image/png",
+  alt: siteConfig.title
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -63,18 +67,20 @@ export const metadata: Metadata = {
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
   icons: {
-    icon: withBasePath("/icon"),
-    apple: withBasePath("/apple-icon")
+    icon: withBasePath("/icon.png"),
+    apple: withBasePath("/apple-icon.png")
   },
   openGraph: {
     type: "website",
     url: siteConfig.url,
     title: siteConfig.title,
     description: siteConfig.description,
-    siteName: siteConfig.name
+    siteName: siteConfig.name,
+    images: [socialImage]
   },
   twitter: {
     card: "summary_large_image",
+    images: [socialImage],
     title: siteConfig.title,
     description: siteConfig.description
   },
@@ -88,7 +94,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FDFBF6",
+  themeColor: "#f8f7f3",
   width: "device-width",
   initialScale: 1
 };
@@ -99,14 +105,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${manrope.variable}`}>
+    <html lang="en" className={manrope.variable}>
       <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-        <SmoothScroll />
-        <MouseGlow />
         <Navigation />
         {children}
         <Footer />

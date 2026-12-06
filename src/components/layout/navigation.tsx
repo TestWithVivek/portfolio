@@ -1,187 +1,81 @@
 "use client";
 
-import { ChevronDown, Menu, X } from "lucide-react";
-import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { navItems, navMore, navPrimary, siteConfig } from "@/data/site";
-import { cn } from "@/lib/utils";
+import { ArrowUpRight, ChevronDown, Menu } from "lucide-react";
+import { useEffect, useRef, type FocusEvent } from "react";
+import { navItems, navMore, navPrimary, resumePath, siteConfig } from "@/data/site";
+import { withBasePath } from "@/lib/base-path";
+
+function closeWhenFocusLeaves(event: FocusEvent<HTMLDetailsElement>) {
+  if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+    event.currentTarget.open = false;
+  }
+}
 
 export function Navigation() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isMoreOpen, setIsMoreOpen] = useState(false);
-  const [activeHref, setActiveHref] = useState("#top");
-  const moreRef = useRef<HTMLDivElement>(null);
+  const more = useRef<HTMLDetailsElement>(null);
+  const mobile = useRef<HTMLDetailsElement>(null);
+
+  function closeMenus() {
+    [more.current, mobile.current].forEach((menu) => { if (menu) menu.open = false; });
+  }
 
   useEffect(() => {
-    const syncHash = () => {
-      setActiveHref(window.location.hash || "#top");
-    };
+    function closeOutside(event: PointerEvent) {
+      [more.current, mobile.current].forEach((menu) => {
+        if (menu && event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+      });
+    }
 
-    syncHash();
-    window.addEventListener("hashchange", syncHash);
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      [more.current, mobile.current].forEach((menu) => {
+        if (!menu?.open) return;
+        menu.open = false;
+        menu.querySelector("summary")?.focus();
+      });
+    }
+
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("keydown", closeOnEscape);
+    window.addEventListener("hashchange", closeMenus);
 
     return () => {
-      window.removeEventListener("hashchange", syncHash);
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("keydown", closeOnEscape);
+      window.removeEventListener("hashchange", closeMenus);
     };
   }, []);
 
-  useEffect(() => {
-    if (!isMoreOpen) {
-      return;
-    }
-
-    const handlePointer = (event: MouseEvent) => {
-      if (moreRef.current && !moreRef.current.contains(event.target as Node)) {
-        setIsMoreOpen(false);
-      }
-    };
-
-    const handleKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setIsMoreOpen(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handlePointer);
-    document.addEventListener("keydown", handleKey);
-
-    return () => {
-      document.removeEventListener("mousedown", handlePointer);
-      document.removeEventListener("keydown", handleKey);
-    };
-  }, [isMoreOpen]);
-
-  const isExternal = (href: string) => !href.startsWith("#");
-
   return (
-    <header className="fixed left-0 right-0 top-0 z-50 px-4 pt-4 sm:px-6">
-      <nav
-        aria-label="Primary navigation"
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between rounded-full border border-[rgba(34,211,238,0.16)] bg-white px-4 shadow-[0_1px_2px_rgba(17,17,17,.04),0_14px_32px_-18px_rgba(17,17,17,.14)] sm:px-6"
-      >
-        <Link
-          href="#top"
-          className="group flex items-center gap-3"
-          aria-label={`${siteConfig.name} home`}
-          onClick={() => {
-            setIsOpen(false);
-            setIsMoreOpen(false);
-          }}
-        >
-          <span className="grid size-10 place-items-center rounded-full border border-[rgba(34,211,238,.22)] bg-[rgba(34,211,238,.09)] font-display text-sm font-semibold tracking-normal text-accent shadow-soft transition duration-300 group-hover:border-[rgba(103,232,249,.4)] group-hover:text-amber">
-            V
-          </span>
-          <span className="hidden font-display text-sm font-semibold tracking-normal text-[#0F172A] sm:block">
-            {siteConfig.name}
-          </span>
-        </Link>
-
-        <div className="hidden items-center gap-1 md:flex">
-          {navPrimary.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={activeHref === item.href ? "page" : undefined}
-              className={cn(
-                "relative rounded-full px-4 py-2.5 text-sm text-muted transition duration-300 hover:bg-[rgba(103,232,249,.08)] hover:text-[#0F172A] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent after:absolute after:bottom-1.5 after:left-1/2 after:h-1 after:w-1 after:-translate-x-1/2 after:rounded-full after:bg-amber after:opacity-0 after:transition",
-                activeHref === item.href && "bg-[rgba(103,232,249,.08)] text-[#0F172A] after:opacity-100"
-              )}
-              onClick={() => setActiveHref(item.href)}
-            >
-              {item.label}
-            </Link>
-          ))}
-
-          <div ref={moreRef} className="relative">
-            <button
-              type="button"
-              aria-haspopup="menu"
-              aria-expanded={isMoreOpen}
-              aria-controls="nav-more-menu"
-              onClick={() => setIsMoreOpen((current) => !current)}
-              className={cn(
-                "flex items-center gap-1 rounded-full px-4 py-2.5 text-sm text-muted transition duration-300 hover:bg-[rgba(103,232,249,.08)] hover:text-[#0F172A] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent",
-                isMoreOpen && "bg-[rgba(103,232,249,.08)] text-[#0F172A]"
-              )}
-            >
-              More
-              <ChevronDown
-                size={15}
-                aria-hidden="true"
-                className={cn("transition-transform duration-300", isMoreOpen && "rotate-180")}
-              />
-            </button>
-
-            <div
-              id="nav-more-menu"
-              role="menu"
-              aria-label="More links"
-              className={cn(
-                "absolute right-0 top-[calc(100%+0.75rem)] w-56 origin-top-right rounded-3xl border border-[rgba(34,211,238,.14)] bg-white p-2 shadow-glass transition-all duration-200",
-                isMoreOpen
-                  ? "translate-y-0 scale-100 opacity-100"
-                  : "pointer-events-none -translate-y-1 scale-95 opacity-0"
-              )}
-            >
-              {navMore.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  role="menuitem"
-                  target={isExternal(item.href) ? "_blank" : undefined}
-                  rel={isExternal(item.href) ? "noreferrer" : undefined}
-                  className="block rounded-2xl px-4 py-2.5 text-sm text-muted transition hover:bg-[rgba(103,232,249,.09)] hover:text-[#0F172A] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                  onClick={() => {
-                    setActiveHref(item.href);
-                    setIsMoreOpen(false);
-                  }}
-                >
-                  {item.label}
-                </Link>
-              ))}
+    <header className="site-header">
+      <a className="skip-link" href="#main-content" tabIndex={0}>Skip to main content</a>
+      <nav className="container nav" aria-label="Primary navigation">
+        <a href="#top" className="wordmark" onClick={closeMenus}>
+          <span className="monogram" aria-hidden="true">VV</span>{siteConfig.name}
+        </a>
+        <div className="desktop-nav">
+          {navPrimary.map(({ label, href }) => <a key={href} href={href} onClick={closeMenus}>{label}</a>)}
+          <details ref={more} className="nav-menu" onBlur={closeWhenFocusLeaves}>
+            <summary>More <ChevronDown size={15} aria-hidden="true" /></summary>
+            <div className="nav-popover">
+              {navMore.map(({ label, href }) => <a key={href} href={href} onClick={closeMenus}>{label}</a>)}
             </div>
+          </details>
+        </div>
+        <div className="nav-actions">
+          <a className="button nav-resume" href={withBasePath(resumePath)} target="_blank" rel="noreferrer">
+            Resume <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+          <a className="button nav-contact" href="#contact" onClick={closeMenus}>Contact</a>
+        </div>
+        <details ref={mobile} className="nav-menu mobile-menu" onBlur={closeWhenFocusLeaves}>
+          <summary aria-label="Navigation menu"><Menu size={23} aria-hidden="true" /></summary>
+          <div className="nav-popover">
+            {navItems.map(({ label, href }) => <a key={href} href={href} onClick={closeMenus}>{label}</a>)}
+            <a href={withBasePath(resumePath)} target="_blank" rel="noreferrer" onClick={closeMenus}>View Resume <ArrowUpRight size={16} aria-hidden="true" /></a>
           </div>
-        </div>
-
-        <button
-          type="button"
-          className="grid size-10 place-items-center rounded-full border border-[rgba(34,211,238,.16)] bg-[rgba(34,211,238,.08)] text-[#0F172A] transition hover:bg-[rgba(103,232,249,.14)] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent md:hidden"
-          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={isOpen}
-          onClick={() => setIsOpen((current) => !current)}
-        >
-          {isOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
-        </button>
+        </details>
       </nav>
-
-      <div
-        className={cn(
-          "mx-auto mt-3 max-w-6xl overflow-hidden rounded-3xl border border-[rgba(34,211,238,.14)] bg-white shadow-glass transition-all duration-300 md:hidden",
-          isOpen ? "max-h-[28rem] opacity-100" : "max-h-0 border-transparent opacity-0"
-        )}
-      >
-        <div className="grid gap-1 p-3">
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              target={isExternal(item.href) ? "_blank" : undefined}
-              rel={isExternal(item.href) ? "noreferrer" : undefined}
-              aria-current={activeHref === item.href ? "page" : undefined}
-              className={cn(
-                "rounded-2xl px-4 py-3 text-sm text-muted transition hover:bg-[rgba(103,232,249,.08)] hover:text-[#0F172A] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent",
-                activeHref === item.href && "bg-[rgba(103,232,249,.08)] text-[#0F172A]"
-              )}
-              onClick={() => {
-                setActiveHref(item.href);
-                setIsOpen(false);
-              }}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </div>
-      </div>
     </header>
   );
 }

@@ -1,10 +1,9 @@
 import { ImageResponse } from "next/og";
 
 export const dynamic = "force-static";
-export const size = { width: 64, height: 64 };
-export const contentType = "image/png";
+const size = { width: 64, height: 64 };
 
-export default function Icon() {
+export function GET() {
   return new ImageResponse(
     (
       <div
@@ -14,7 +13,7 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#FDFBF6",
+          background: "#f8f7f3",
           borderRadius: 16
         }}
       >
@@ -25,16 +24,16 @@ export default function Icon() {
             justifyContent: "center",
             height: 46,
             width: 46,
-            borderRadius: "50%",
-            border: "2px solid rgba(8,145,178,0.5)",
-            background: "rgba(8,145,178,0.12)",
-            color: "#0891B2",
+            borderRadius: "22%",
+            border: "2px solid #254f7d",
+            background: "#254f7d",
+            color: "#ffffff",
             fontSize: 26,
             fontWeight: 700,
-            fontFamily: "Georgia, serif"
+            letterSpacing: -2
           }}
         >
-          V
+          VV
         </div>
       </div>
     ),

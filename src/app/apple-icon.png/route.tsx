@@ -1,10 +1,9 @@
 import { ImageResponse } from "next/og";
 
 export const dynamic = "force-static";
-export const size = { width: 180, height: 180 };
-export const contentType = "image/png";
+const size = { width: 180, height: 180 };
 
-export default function AppleIcon() {
+export function GET() {
   return new ImageResponse(
     (
       <div
@@ -14,7 +13,7 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#FDFBF6"
+          background: "#f8f7f3"
         }}
       >
         <div
@@ -24,16 +23,16 @@ export default function AppleIcon() {
             justifyContent: "center",
             height: 128,
             width: 128,
-            borderRadius: "50%",
-            border: "4px solid rgba(8,145,178,0.5)",
-            background: "rgba(8,145,178,0.12)",
-            color: "#0891B2",
+            borderRadius: "22%",
+            border: "4px solid #254f7d",
+            background: "#254f7d",
+            color: "#ffffff",
             fontSize: 68,
             fontWeight: 700,
-            fontFamily: "Georgia, serif"
+            letterSpacing: -2
           }}
         >
-          V
+          VV
         </div>
       </div>
     ),

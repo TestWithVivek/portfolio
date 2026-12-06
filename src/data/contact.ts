@@ -1,14 +1,9 @@
-import type { ContactContent } from "@/types/site";
-
-export const contactContent: ContactContent = {
+export const contactContent = {
   id: "contact",
   intro: {
     eyebrow: "Contact",
-    title: "Let's build reliable software together.",
-    description:
-      "Open to QA Engineering roles, automation consulting, and conversations about testing strategy."
+    title: "Let’s Build Reliable Software Together.",
+    description: "Hiring a Quality Assurance Engineer or looking to improve your team’s regression coverage? I’d like to hear what you’re working on."
   },
-  blurb:
-    "Whether it's a full-time QA Engineer role, a project that needs regression coverage, or a question about Playwright and Selenium — reach out directly.",
-  availability: "Currently based in Kolhapur, Maharashtra · Open to remote and on-site opportunities."
+  availability: "Open to remote and on-site opportunities"
 };
